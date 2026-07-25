@@ -1,0 +1,28 @@
+# CMake build directories
+cmake-build-debug/
+cmake-build-release/
+build/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+
+# IDE specific files
+.idea/
+*.suo
+*.sln
+*.user
+*.vcxproj
+*.vcxproj.filters
+
+# Compiled object files and executables
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.a
+*.pdb
+
+# Temporary and log files
+*.log
