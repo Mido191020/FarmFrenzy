@@ -19,12 +19,16 @@ void StatusBar::draw() const {
     pWind->SetBrush(config.statusBarColor);
     pWind->DrawRectangle(0, y, config.windWidth, config.windHeight, FILLED);
 
+    // Add a sleek top border to the status bar
+    pWind->SetPen(color(200, 200, 200), 2);
+    pWind->DrawLine(0, y, config.windWidth, y);
+
     pWind->SetPen(WHITE, 1);
-    pWind->SetFont(20, BOLD, BY_NAME, "Arial");
-    pWind->DrawString(15, y + 15, "Timer: " + to_string(currentTimer));
-    pWind->DrawString(210, y + 15, "Goal: $" + to_string(currentGoal));
-    pWind->DrawString(430, y + 15, "Level: " + to_string(currentLevel));
-    pWind->DrawString(610, y + 15, "Animals: " + to_string(currentAnimalCount));
+    pWind->SetFont(22, BOLD, BY_NAME, "Verdana");
+    pWind->DrawString(20, y + 15, "Timer: " + to_string(currentTimer));
+    pWind->DrawString(220, y + 15, "Goal: $" + to_string(currentGoal));
+    pWind->DrawString(440, y + 15, "Level: " + to_string(currentLevel));
+    pWind->DrawString(620, y + 15, "Animals: " + to_string(currentAnimalCount));
 }
 
 void StatusBar::updateTimer(int seconds) {

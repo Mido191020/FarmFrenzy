@@ -17,12 +17,17 @@ void ToolbarIcon::draw() const
 		pWind->DrawImage(image_path, RefPoint.x, RefPoint.y, width, height);
 	}
 	else {
-		pWind->SetPen(BLACK, 2);
-		pWind->SetBrush(LIGHTGRAY);
+		// Use a more modern aesthetic for missing images (SteelBlue buttons)
+		color buttonBg(70, 130, 180);
+		color buttonBorder(25, 25, 112);
+		pWind->SetPen(buttonBorder, 2);
+		pWind->SetBrush(buttonBg);
 		pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
-		pWind->SetPen(BLACK, 1);
-		pWind->SetFont(14, BOLD, BY_NAME, "Arial");
-		pWind->DrawString(RefPoint.x + 6, RefPoint.y + 18, label);
+		pWind->SetPen(WHITE, 1);
+		pWind->SetFont(16, BOLD, BY_NAME, "Verdana");
+		// Center text approximately based on label length
+		int textX = RefPoint.x + (width / 2) - (label.length() * 4);
+		pWind->DrawString(textX, RefPoint.y + 18, label);
 	}
 }
 
@@ -117,7 +122,7 @@ void Toolbar::draw() const
 	for (int i = 0; i < ICON_COUNT; i++)
 		iconsList[i]->draw();
 	window* pWind = pGame->getWind();
-	pWind->SetPen(BLACK, 3);
+	pWind->SetPen(color(50, 50, 50), 3); // Darker, sleeker divider line
 	pWind->DrawLine(0, config.toolBarHeight, pWind->GetWidth(), config.toolBarHeight);
 }
 
