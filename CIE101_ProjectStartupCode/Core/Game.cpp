@@ -183,13 +183,18 @@ void Game::drawBackground() const
 	int top = config.toolBarHeight + config.budgetBarHeight;
 	int bottom = config.windHeight - config.statusBarHeight;
 
-	pWind->SetPen(LIGHTGREEN, 1);
-	pWind->SetBrush(LIGHTGREEN);
+	// Rich grass color
+	color grassColor(50, 168, 82);
+	pWind->SetPen(grassColor, 1);
+	pWind->SetBrush(grassColor);
 	pWind->DrawRectangle(0, top, config.windWidth, bottom, FILLED);
-	pWind->SetPen(GREEN, 1);
-	for (int x = 0; x < config.windWidth; x += 35) {
-		pWind->DrawLine(x, top, x + 20, bottom);
-	}
+	
+	// Draw a central dirt patch for visual variety
+	color dirtColor(181, 126, 60);
+	pWind->SetPen(dirtColor, 1);
+	pWind->SetBrush(dirtColor);
+	pWind->DrawEllipse(config.windWidth / 2 - 300, top + 100, config.windWidth / 2 + 300, bottom - 50, FILLED);
+
 	pWind->SetPen(BLACK, config.penWidth);
 	pWind->DrawLine(0, top, config.windWidth, top);
 	pWind->DrawLine(0, bottom, config.windWidth, bottom);
@@ -461,6 +466,53 @@ int Game::getAnimalCount() const
 	return (int)animals.size();
 }
 
+void Game::showWelcomeScreen()
+{
+	pWind->SetPen(color(135, 206, 235), 1); // Sky blue
+	pWind->SetBrush(color(135, 206, 235));
+	pWind->DrawRectangle(0, 0, config.windWidth, config.windHeight, FILLED);
+	
+	pWind->SetPen(color(34, 139, 34), 1); // Forest green
+	pWind->SetBrush(color(34, 139, 34));
+	pWind->DrawRectangle(0, config.windHeight / 2, config.windWidth, config.windHeight, FILLED);
+	
+	pWind->SetPen(WHITE, 1);
+	pWind->SetFont(72, BOLD, BY_NAME, "Verdana");
+	pWind->DrawString(config.windWidth / 2 - 280, config.windHeight / 2 - 120, "FARM FRENZY");
+	
+	pWind->SetPen(BLACK, 1);
+	pWind->SetFont(28, BOLD, BY_NAME, "Verdana");
+	pWind->DrawString(config.windWidth / 2 - 180, config.windHeight / 2 + 50, "Click anywhere to Start!");
+	
+	pWind->UpdateBuffer();
+	
+	int x, y;
+	pWind->WaitMouseClick(x, y);
+}
+
+void Game::showGameOverScreen()
+{
+	// Semi-transparent overlay simulation
+	for(int i=0; i<config.windWidth; i+=4) {
+		pWind->SetPen(BLACK, 1);
+		pWind->DrawLine(i, 0, i, config.windHeight);
+	}
+	
+	pWind->SetPen(WHITE, 1);
+	pWind->SetFont(64, BOLD, BY_NAME, "Verdana");
+	pWind->DrawString(config.windWidth / 2 - 200, config.windHeight / 2 - 100, "GAME OVER");
+	
+	pWind->SetPen(LIGHTGOLDENRODYELLOW, 1);
+	pWind->SetFont(24, BOLD, BY_NAME, "Verdana");
+	pWind->DrawString(config.windWidth / 2 - 150, config.windHeight / 2 + 20, "Click anywhere to restart...");
+	
+	pWind->UpdateBuffer();
+	
+	int x, y;
+	pWind->WaitMouseClick(x, y);
+	restart();
+}
+
 void Game::go()
 {
 	//This function reads the position where the user clicks to determine the desired operation
@@ -469,6 +521,8 @@ void Game::go()
 
 	//Change the title
 	pWind->ChangeTitle("- - - - - - - - - - Farm Frenzy (CIE101-project) - - - - - - - - - -");
+
+	showWelcomeScreen();
 
 	do
 	{
@@ -488,6 +542,11 @@ void Game::go()
 		{
 			handleFieldClick(x, y);
 		}
+		if (gameOver) {
+			showGameOverScreen();
+			continue;
+		}
+		
 		Pause(1000 / config.framesPerSecond);
 
 	} while (!isExit);

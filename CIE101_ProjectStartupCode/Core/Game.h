@@ -63,6 +63,9 @@ public:
 	void printBudget(string msg) const;
 	void clearStatusBar() const;	//Clears the status bar
 
+	void showWelcomeScreen();
+	void showGameOverScreen();
+
 
 	void printMessage(string msg) const;	//Print a message on Status bar
 
