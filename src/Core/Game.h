@@ -25,6 +25,10 @@ private:
 	std::vector<FoodArea*> foodAreas;
 	std::vector<Wolf*> wolves;
 	std::vector<std::pair<Product, point> > fieldProducts;
+	mutable std::string statusMessage;
+	point effectPoint;
+	int effectFrames;
+	std::string effectText;
 	bool paused;
 	bool waitingForWaterDrop;
 	bool waitingForAntidoteDrop;
@@ -32,9 +36,15 @@ private:
 	int level;
 	int goalBudget;
 	int wolfSpawnCounter;
+	int wolvesDefeated;
 
 	point randomFieldPoint(int objectWidth, int objectHeight) const;
 	bool isInsideField(int x, int y) const;
+	std::string getLevelName() const;
+	std::string getLevelObjective() const;
+	std::string getLevelStory() const;
+	int getBudgetGoalForLevel(int levelNumber) const;
+	bool isLevelComplete() const;
 	void clearDynamicObjects();
 	void drawBackground() const;
 	void drawProducts() const;
@@ -74,11 +84,16 @@ public:
 	void buyCow();
 	void selectWater();
 	void selectAntidote();
+	void buyHayBundle();
+	void callGuard();
 	void pause();
 	void resume();
 	void restart();
 	void saveGame(const std::string& fileName) const;
 	void loadGame(const std::string& fileName);
+	bool isWaterModeSelected() const;
+	bool isAntidoteModeSelected() const;
+	int getLevel() const;
 
 	window* getWind() const;		//returns a pointer to the graphics window
 };

@@ -18,18 +18,82 @@ Animal::Animal(Game* r_pGame, point r_point, int r_width, int r_height, string i
 
 void Animal::draw() const
 {
-	//draw image of this object
 	window* pWind = pGame->getWind();
-	pWind->DrawImage(image_path, RefPoint.x, RefPoint.y, width, height);
-	
-	if (isSick) {
-		pWind->SetPen(RED, 3);
-		pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FRAME);
+	int x = RefPoint.x;
+	int y = RefPoint.y;
+	int centerX = x + width / 2;
+	bool isCow = getProductType() == MILK;
+
+	pWind->SetPen(color(60, 60, 60), 1);
+	pWind->SetBrush(color(70, 70, 70));
+	pWind->DrawEllipse(x + 5, y + height - 6, x + width - 3, y + height + 2, FILLED);
+
+	if (isCow) {
+		pWind->SetPen(color(62, 42, 28), 2);
+		pWind->SetBrush(WHITE);
+		pWind->DrawEllipse(x + 5, y + 13, x + width - 5, y + 43, FILLED);
+
+		pWind->SetBrush(BLACK);
+		pWind->DrawEllipse(x + 14, y + 18, x + 25, y + 29, FILLED);
+		pWind->DrawEllipse(x + 31, y + 27, x + 43, y + 39, FILLED);
+
+		pWind->SetBrush(WHITE);
+		pWind->DrawEllipse(x + width - 19, y + 7, x + width + 5, y + 31, FILLED);
+		pWind->SetBrush(LIGHTPINK);
+		pWind->DrawEllipse(x + width - 12, y + 21, x + width + 5, y + 33, FILLED);
+
+		pWind->SetBrush(BLACK);
+		pWind->DrawCircle(x + width - 8, y + 16, 2, FILLED);
+		pWind->DrawCircle(x + width - 1, y + 16, 2, FILLED);
+
+		pWind->SetPen(color(120, 80, 42), 2);
+		pWind->DrawLine(x + width - 14, y + 9, x + width - 19, y + 2);
+		pWind->DrawLine(x + width - 1, y + 9, x + width + 4, y + 2);
+
+		pWind->SetPen(BLACK, 3);
+		pWind->DrawLine(x + 15, y + 39, x + 13, y + height - 3);
+		pWind->DrawLine(x + 34, y + 39, x + 36, y + height - 3);
+		pWind->SetPen(color(62, 42, 28), 2);
+		pWind->DrawLine(x + 7, y + 27, x - 4, y + 17);
+	}
+	else {
+		pWind->SetPen(color(145, 92, 10), 2);
+		pWind->SetBrush(color(255, 216, 67));
+		pWind->DrawEllipse(x + 8, y + 11, x + width - 6, y + height - 5, FILLED);
+		pWind->SetBrush(color(255, 235, 120));
+		pWind->DrawEllipse(x + width - 24, y + 4, x + width - 2, y + 25, FILLED);
+
+		pWind->SetBrush(DARKORANGE);
+		pWind->DrawTriangle(x + width - 4, y + 13, x + width + 8, y + 18, x + width - 4, y + 22, FILLED);
+		pWind->SetBrush(BLACK);
+		pWind->DrawCircle(x + width - 9, y + 13, 2, FILLED);
+
+		pWind->SetPen(DARKORANGE, 2);
+		pWind->DrawLine(centerX - 5, y + height - 8, centerX - 9, y + height);
+		pWind->DrawLine(centerX + 7, y + height - 8, centerX + 11, y + height);
 	}
 
+	if (isSick) {
+		pWind->SetPen(RED, 3);
+		pWind->DrawRectangle(x - 4, y - 4, x + width + 4, y + height + 4, FRAME);
+		pWind->SetBrush(RED);
+		pWind->DrawCircle(x + 6, y + 4, 6, FILLED);
+		pWind->SetPen(WHITE, 1);
+		pWind->SetFont(10, BOLD, BY_NAME, "Arial");
+		pWind->DrawString(x + 3, y - 2, "!");
+	}
+
+	pWind->SetPen(color(35, 55, 35), 1);
+	pWind->SetBrush(LIGHTGOLDENRODYELLOW);
+	pWind->DrawRectangle(x - 2, y - 22, x + width + 2, y - 5, FILLED);
 	pWind->SetPen(BLACK, 1);
-	pWind->SetFont(16, BOLD, BY_NAME, "Arial");
-	pWind->DrawString(RefPoint.x, RefPoint.y - 18, to_string(productionCounter / config.framesPerSecond) + "/" + to_string(productionMax / config.framesPerSecond));
+	pWind->SetFont(12, BOLD, BY_NAME, "Arial");
+	if (isSick) {
+		pWind->DrawString(x + 4, y - 20, "Sick " + to_string(sickTimer / config.framesPerSecond) + "s");
+	}
+	else {
+		pWind->DrawString(x + 4, y - 20, to_string(productionCounter / config.framesPerSecond) + "/" + to_string(productionMax / config.framesPerSecond) + "s");
+	}
 }
 
 void Animal::tick() {
@@ -85,7 +149,10 @@ void Animal::setProductionSeconds(int seconds) {
 }
 
 Chick::Chick(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Animal(r_pGame, r_point, r_width, r_height, img_path)
-{}
+{
+	curr_vel.x *= 2;
+	curr_vel.y *= 2;
+}
 
 void Chick::moveStep()
 {

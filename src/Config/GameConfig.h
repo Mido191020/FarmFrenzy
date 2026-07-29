@@ -38,7 +38,7 @@ struct  //contains all game configurations (MAY be loaded from a configuration f
 	int chickCost = 100;
 	int cowPrice = 50;              // sell price
 	int eggPrice = 20;
-	int animalSize = 50;
+	int animalSize = 65;
     
 	// Antidote
 	int antidoteCost = 500;
@@ -47,13 +47,15 @@ struct  //contains all game configurations (MAY be loaded from a configuration f
     
 	// Water/Food
 	int waterCost = 100;
+	int hayBundleCost = 250;
 	int foodDecayRate = 40;          // frames until counter-1
 	int foodRadius = 60;
 	int foodInitialCounter = 30;
     
 	// Wolves
+	int guardCallCost = 400;
 	int baseWolfCount = 1;          // level 1 wolf count
-	int wolfSpawnInterval = 120;    // frames between spawns
+	int wolfSpawnInterval = 320;    // frames between wolf spawns
 	int wolfsPerLevel = 1;
 	int wolfClicksToKill = 5;
     

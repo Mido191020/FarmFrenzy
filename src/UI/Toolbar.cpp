@@ -12,23 +12,54 @@ ToolbarIcon::ToolbarIcon(Game* r_pGame, point r_point, int r_width, int r_height
 void ToolbarIcon::draw() const
 {
 	window* pWind = pGame->getWind();
-	ifstream img(image_path.c_str());
-	if (img.good()) {
-		pWind->DrawImage(image_path, RefPoint.x, RefPoint.y, width, height);
+	color buttonBg(104, 72, 43);
+	color buttonLight(171, 119, 66);
+	color buttonBorder(61, 40, 24);
+	int cx = RefPoint.x + width / 2;
+	int cy = RefPoint.y + 22;
+
+	pWind->SetPen(buttonBorder, 2);
+	pWind->SetBrush(buttonBg);
+	pWind->DrawRectangle(RefPoint.x + 3, RefPoint.y + 4, RefPoint.x + width - 3, RefPoint.y + height - 5, FILLED);
+	pWind->SetPen(buttonLight, 1);
+	pWind->DrawLine(RefPoint.x + 7, RefPoint.y + 8, RefPoint.x + width - 8, RefPoint.y + 8);
+
+	pWind->SetPen(WHITE, 2);
+	pWind->SetBrush(color(230, 218, 176));
+	pWind->DrawCircle(cx, cy, 15, FILLED);
+	pWind->SetPen(color(39, 65, 83), 3);
+
+	if (label == "Restart") {
+		pWind->DrawArc(cx - 11, cy - 11, cx + 11, cy + 11, 35, 310);
+		pWind->DrawTriangle(cx - 11, cy - 7, cx - 4, cy - 7, cx - 9, cy - 14, FILLED);
+	}
+	else if (label == "Pause") {
+		pWind->DrawLine(cx - 5, cy - 8, cx - 5, cy + 8);
+		pWind->DrawLine(cx + 5, cy - 8, cx + 5, cy + 8);
+	}
+	else if (label == "Resume") {
+		pWind->SetBrush(color(39, 65, 83));
+		pWind->DrawTriangle(cx - 5, cy - 9, cx - 5, cy + 9, cx + 9, cy, FILLED);
+	}
+	else if (label == "Save") {
+		pWind->DrawRectangle(cx - 9, cy - 9, cx + 9, cy + 9, FRAME);
+		pWind->DrawLine(cx - 5, cy + 4, cx + 5, cy + 4);
+		pWind->DrawRectangle(cx - 5, cy - 8, cx + 6, cy - 3, FRAME);
+	}
+	else if (label == "Load") {
+		pWind->DrawLine(cx, cy - 10, cx, cy + 6);
+		pWind->SetBrush(color(39, 65, 83));
+		pWind->DrawTriangle(cx - 8, cy + 2, cx + 8, cy + 2, cx, cy + 11, FILLED);
 	}
 	else {
-		// Use a more modern aesthetic for missing images (SteelBlue buttons)
-		color buttonBg(70, 130, 180);
-		color buttonBorder(25, 25, 112);
-		pWind->SetPen(buttonBorder, 2);
-		pWind->SetBrush(buttonBg);
-		pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
-		pWind->SetPen(WHITE, 1);
-		pWind->SetFont(16, BOLD, BY_NAME, "Verdana");
-		// Center text approximately based on label length
-		int textX = RefPoint.x + (width / 2) - (label.length() * 4);
-		pWind->DrawString(textX, RefPoint.y + 18, label);
+		pWind->SetPen(DARKRED, 3);
+		pWind->DrawLine(cx - 8, cy - 8, cx + 8, cy + 8);
+		pWind->DrawLine(cx + 8, cy - 8, cx - 8, cy + 8);
 	}
+
+	pWind->SetPen(WHITE, 1);
+	pWind->SetFont(11, BOLD, BY_NAME, "Arial");
+	pWind->DrawString(RefPoint.x + 8, RefPoint.y + height - 16, label);
 }
 
 RestartIcon::RestartIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path, "Restart")
@@ -119,10 +150,19 @@ Toolbar::~Toolbar()
 
 void Toolbar::draw() const
 {
+	window* pWind = pGame->getWind();
+	pWind->SetPen(color(75, 48, 28), 1);
+	pWind->SetBrush(color(118, 78, 43));
+	pWind->DrawRectangle(0, 0, config.windWidth, config.toolBarHeight, FILLED);
+	pWind->SetPen(color(174, 125, 72), 1);
+	for (int x = 0; x < config.windWidth; x += 80) {
+		pWind->DrawLine(x, 5, x + 45, config.toolBarHeight - 8);
+	}
+
 	for (int i = 0; i < ICON_COUNT; i++)
 		iconsList[i]->draw();
-	window* pWind = pGame->getWind();
-	pWind->SetPen(color(50, 50, 50), 3); // Darker, sleeker divider line
+
+	pWind->SetPen(color(58, 38, 22), 3);
 	pWind->DrawLine(0, config.toolBarHeight, pWind->GetWidth(), config.toolBarHeight);
 }
 

@@ -17,18 +17,38 @@ Wolf::Wolf(Game* pGame, int x, int y, float speed)
 
 void Wolf::draw() const {
     window* pWind = pGame->getWind();
+    int x = RefPoint.x;
+    int y = RefPoint.y;
+
+    pWind->SetPen(color(55, 55, 55), 1);
+    pWind->SetBrush(color(70, 70, 70));
+    pWind->DrawEllipse(x + 4, y + height - 5, x + width - 3, y + height + 3, FILLED);
+
     pWind->SetPen(BLACK, 2);
-    pWind->SetBrush(GRAY);
-    pWind->DrawEllipse(RefPoint.x, RefPoint.y + 12, RefPoint.x + width, RefPoint.y + height, FILLED);
     pWind->SetBrush(DARKGRAY);
-    pWind->DrawTriangle(RefPoint.x + 6, RefPoint.y + 18, RefPoint.x + 18, RefPoint.y, RefPoint.x + 30, RefPoint.y + 18, FILLED);
-    pWind->DrawTriangle(RefPoint.x + 30, RefPoint.y + 18, RefPoint.x + 42, RefPoint.y, RefPoint.x + 54, RefPoint.y + 18, FILLED);
+    pWind->DrawEllipse(x + 5, y + 20, x + width - 5, y + height - 4, FILLED);
+
+    pWind->SetBrush(GRAY);
+    pWind->DrawEllipse(x + 18, y + 10, x + 52, y + 43, FILLED);
+    pWind->SetBrush(DARKGRAY);
+    pWind->DrawTriangle(x + 16, y + 18, x + 24, y, x + 32, y + 18, FILLED);
+    pWind->DrawTriangle(x + 38, y + 18, x + 46, y, x + 54, y + 18, FILLED);
+
     pWind->SetBrush(RED);
-    pWind->DrawCircle(RefPoint.x + 20, RefPoint.y + 32, 3, FILLED);
-    pWind->DrawCircle(RefPoint.x + 40, RefPoint.y + 32, 3, FILLED);
-    pWind->SetPen(BLACK, 1);
-    pWind->SetFont(14, BOLD, BY_NAME, "Arial");
-    pWind->DrawString(RefPoint.x + 18, RefPoint.y + height + 2, to_string(health));
+    pWind->DrawCircle(x + 29, y + 26, 3, FILLED);
+    pWind->DrawCircle(x + 42, y + 26, 3, FILLED);
+    pWind->SetBrush(WHITE);
+    pWind->DrawTriangle(x + 32, y + 35, x + 36, y + 43, x + 40, y + 35, FILLED);
+
+    pWind->SetPen(RED, 1);
+    pWind->SetBrush(LIGHTGOLDENRODYELLOW);
+    pWind->DrawRectangle(x + 7, y - 16, x + 54, y - 2, FILLED);
+    pWind->SetPen(RED, 2);
+    for (int i = 0; i < health; ++i) {
+        int hx = x + 11 + i * 8;
+        pWind->DrawLine(hx, y - 12, hx + 3, y - 6);
+        pWind->DrawLine(hx + 6, y - 12, hx + 3, y - 6);
+    }
 }
 
 void Wolf::moveStep() {
@@ -55,7 +75,9 @@ bool Wolf::isDead() const {
 }
 
 bool Wolf::collidesWith(point p, int radius) {
-    int dx = curr_pos.x - p.x;
-    int dy = curr_pos.y - p.y;
+    int centerX = curr_pos.x + width / 2;
+    int centerY = curr_pos.y + height / 2;
+    int dx = centerX - p.x;
+    int dy = centerY - p.y;
     return (dx*dx + dy*dy) <= (40 + radius) * (40 + radius);
 }

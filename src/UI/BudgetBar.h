@@ -51,6 +51,20 @@ public:
 	virtual void onClick();
 };
 
+class HayIcon : public BudgetbarIcon
+{
+public:
+	HayIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	virtual void onClick();
+};
+
+class GuardIcon : public BudgetbarIcon
+{
+public:
+	GuardIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	virtual void onClick();
+};
+
 
 // TO DO: The rest of icons in the toolbar
 
@@ -62,6 +76,8 @@ enum ANIMAL_ICONS //The icons of the toolbar (you should add more icons)
 	ICON_COW,
 	ICON_WATER,
 	ICON_ANTIDOTE,
+	ICON_HAY,
+	ICON_GUARD,
 
 	ANIMAL_COUNT		//no. of menu icons ==> This should be the last line in this enum
 };
