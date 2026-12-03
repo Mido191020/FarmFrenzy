@@ -1,44 +1,32 @@
-# Farm Frenzy
+# FarmFrenzy
 
-A 2D farm-management game built in C++ with a custom OOP framework.
+A Windows desktop farm-management game written in C++ using the bundled CMUgraphics library. The source is organized into core game, entity, manager, and UI components.
 
-## Features
-- Farm management simulation and gameplay loop
-- Custom 2D graphics engine (CMUGraphics)
-- Object-Oriented design in C++
+## Requirements
 
-## Tech Stack
-- **Language**: C++
-- **Build System**: CMake
-- **Graphics Library**: CMUGraphics
+- Windows, because the graphics library uses the Win32 API.
+- CMake 3.16 or newer.
+- A C++11-compatible compiler and the Windows graphics libraries used by the build.
 
-## Screenshot
-![Screenshot](src/scs.jpg)
+The project is Windows-specific and does not currently build on Linux without replacing or porting the graphics layer.
 
-## Getting Started / Installation
+## Build
 
-```bash
-git clone https://github.com/username/MalakFarmFrenzy.git
-cd MalakFarmFrenzy
-mkdir build
-cd build
-cmake ..
-cmake --build .
+From the repository root, configure with a Windows CMake generator such as Visual Studio:
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
 ```
 
-## Usage
-After building, run the compiled executable from the build directory:
-```bash
-./MalakFarmFrenzy
-```
+Run `FarmFrenzy.exe` from the generated build output. The build copies the required `images` directory beside the executable.
 
-## Project Structure
-- `src/` - Core application code and graphics library.
-- `docs/` - Project requirements and documentation.
-- `CMakeLists.txt` - CMake configuration file.
+## Repository layout
 
-## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+- `src/Core/` — game and drawable base classes.
+- `src/Entities/` — game entities.
+- `src/Managers/` — supporting game services.
+- `src/UI/` — interface components.
+- `src/CMUgraphicsLib/` — bundled graphics and image support.
 
-## License
-This project is licensed under the [MIT License](LICENSE).
+There is no automated test suite. `src/Readme.txt` contains upstream CMUgraphics package notes.
